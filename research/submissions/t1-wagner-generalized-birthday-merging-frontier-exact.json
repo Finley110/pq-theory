@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Wagner generalized-birthday merging frontier exact: balanced schedule unique optimum at n=(a+2)s, tuple target counts exact",
+  "claim": "Summit T1.1 (collision finding, the classical algorithm layer under the QROM collision bound), core-only Lean 4.36, imports []. Wagner's generalized birthday algorithm merges 2^(a+1) lists of size 2^s through a binary tree with a intermediate merging levels and one final level. A schedule is pre ++ [fin]: pre lists the matched-bit counts at the intermediate levels, fin at the final level, and the target length is n = total pre + fin. Matching l bits between two lists of size 2^s leaves expected merged size 2^(2s-l), so an intermediate level preserves the list-size exponent s exactly when l <= s (proved as the iff l <= s <-> s <= 2s-l for l <= 2s), and the final level has expected solution exponent 2s-fin. Theorem WagnerFrontier.wagner_merging_frontier proves jointly: (1) every size-preserving schedule (each intermediate l <= s, fin <= 2s) has n <= (a+2)s, i.e. list-size exponent at least n/(a+2) for 2^(a+1) lists; (2) equality rigidity: n = (a+2)s forces every intermediate level to match exactly s bits and fin = 2s, so the balanced Wagner schedule is the unique optimum, not merely one construction; (3) necessity dichotomy: any schedule with n > (a+2)s either matches more than s bits at some intermediate level (that list shrinks below exponent s in expectation) or has fin > 2s (negative expected final-solution exponent); (4) the balanced schedule attains n = (a+2)s; (5) exact tuple counting for the actual lists: the target counts over all residues modulo N sum to the product of the list lengths, some target receives at least the average share (prodLen <= N * count), and for 2^(a+1) lists of size 2^s the tuple count is exactly 2^(s*2^(a+1)), so at the frontier the expected zero-sum tuple count has exponent s*2^(a+1)-(a+2)s >= 0. This is the schedule frontier a generalized-birthday collision search must respect, and the classical list-size budget the T1.1 quantum collision bound has to beat.",
+  "novelty": "No credited or open pq-theory submission treats Wagner's generalized birthday algorithm or merging schedules: keyword searches for wagner/merging-schedule over the 352 credited research-branch slugs, all 713 open and 360 merged PR titles on base research, GitHub code search in MuncleUscles/pq-theory, and the credited-brick index (353 pq-theory bricks) return zero hits. The one credited generalized-birthday item is a QROM recording bound for a coherent phase batch; open neighbours treat two-list meet-in-the-middle matching, claw-finding splits, Joux multicollisions, adaptive classical collision search, and expandable-message length spectra. None classifies merging schedules for 2^(a+1) lists or proves the balanced schedule uniquely optimal at n=(a+2)s. Wagner's algorithm itself is classical and is not claimed as new in isolation; the packaged content is the exact all-parameter frontier (bound, equality rigidity, necessity dichotomy, balanced attainment) joined with the exact choice-tuple target counting, formalised core-only in one theorem.",
+  "prior_art": [
+    {
+      "reference": "Wagner, A Generalized Birthday Problem (CRYPTO 2002): merging 2^a lists of size 2^(n/(a+1)) to find an n-bit xor-zero tuple",
+      "relationship": "Classical algorithm and heuristic schedule; it does not prove the schedule frontier optimal or rigid (equality only for the balanced schedule), nor the necessity dichotomy, and is not machine-checked. This submission formalises exactly that classification with exact tuple counting."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #279 (merged/credited): sharp generalized birthday recording in a coherent fresh phase batch with overlap correction",
+      "relationship": "QROM compressed-oracle recording bound for a phase batch; it does not treat classical list merging, merging schedules, list-size exponents, or the n=(a+2)s frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1261 (open): exact meet-in-the-middle table-matching frontier, guarantee iff a+b>N",
+      "relationship": "Two-list table matching; the Wagner tree merges 2^(a+1) lists over a+1 levels, and the frontier here is over schedules and list-size exponents, not a two-table match guarantee."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1283 (open): claw-finding recording frontier, certainty iff p+q>m; PR #1122 (open): claw query-split frontier",
+      "relationship": "Two-function claw finding and its query split; no multi-list merging tree, no intermediate-level preservation condition, no balanced-schedule rigidity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #543 (open): Joux multicollision for iterated hash chains, exact iff for permutation compression",
+      "relationship": "Multicollision structure of iterated chains; it does not address generalized-birthday list merging or which matched-bit schedules preserve list size."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1107 (open): expandable-message length frontier exact, contiguous unique increments are powers of two",
+      "relationship": "Second-preimage length matching for iterated chains (T1.3); different structure (stage increments and length spectra) from collision list merging schedules (T1.1)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited a1-qrom-collision-bound-capped (Summit T1.1 QROM collision bound, C <= 64)",
+      "relationship": "Quantum query bound for collision finding; it does not classify the classical merging schedules whose list-size exponent n/(a+2) is the budget a quantum collision algorithm must beat."
+    }
+  ],
+  "research_direction": "Summit T1.1: exact Wagner generalized-birthday merging-schedule frontier and unique optimality of the balanced schedule.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/3-540-45708-9_19",
+        "title": "A Generalized Birthday Problem",
+        "authors": [
+          "David Wagner"
+        ],
+        "relationship": "Introduces the generalized birthday algorithm merging 2^a lists of size 2^(n/(a+1)); the exact schedule frontier, equality rigidity of the balanced schedule, necessity dichotomy, and exact tuple target counting formalized here are not proved there.",
+        "priority_evidence": "Published at CRYPTO 2002."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-15: credited research-branch slug list (352 pq-theory slugs), all 1293 PR titles on base research (713 open, 360 merged), GitHub code search for wagner/WagnerFrontier/wagner_merging_frontier in MuncleUscles/pq-theory (0 hits), and the bricks index at ethpq.org/bricks.json (2463 bricks, 353 pq-theory; wagner 0 hits). Nearest neighbours are the credited QROM generalized-birthday recording bound and the open meet-in-the-middle, claw, Joux, and expandable-message PRs, cited in prior_art; none states the merging-schedule frontier. The frontier proof (intermediate preservation iff, bound with equality rigidity, necessity dichotomy, exact tuple target counting) and the core-only Lean formalization are original to this submission; the underlying algorithm is classical and disclosed as such."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wagner-generalized-birthday-merging-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/t1-wagner-generalized-birthday-merging-frontier-exact.json --lean) on WagnerFrontier.wagner_merging_frontier; core-only, imports [], Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact frontier classification proof, core-only Lean formalization and local --trust=0 verification, with AI assistance. Classical generalized-birthday algorithm credited to Wagner in prior_art."
+  },
+  "limitations": "Scope is the merging-schedule frontier in the standard expected-size model: matching l bits between two size-2^s lists is charged expected merged size 2^(2s-l), so intermediate preservation and the final solution exponent are expectation statements, exactly as in Wagner's heuristic analysis. The tuple counting component is exact and deterministic (target counts sum to the product of list lengths; some target gets at least the average share), but the theorem does not prove a deterministic zero-sum guarantee for arbitrary lists, does not bound variance or success probability for random lists, and does not treat representation-technique or dissection variants of generalized birthday. Hash-function specifics enter only through the list model: 2^(a+1) lists of n-bit values, one entry chosen from each, xor/sum zero as the collision target."
+}
