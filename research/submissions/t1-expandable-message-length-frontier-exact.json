@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.3: expandable-message length frontier exact: contiguous unique stage increments are exactly powers of two, span cap 2^k-1 sharp",
+  "claim": "Summit T1.3 (second-preimage length matching for iterated hash chains underlying leanXMSS), core-only Lean 4.36, imports []. An expandable message with k stages is a nondecreasing list d of stage increments: at each stage the short branch adds 1 block and the long branch adds 1+d[i] blocks, so a choice vector c yields length offset wsum d c above the k-block minimum. Contig d means every offset up to total d (the span) is attained; Inj d means no two choice vectors give the same offset. Theorem ExpandableFrontier.expandable_length_frontier proves jointly: (1) every monotone contiguous design spans at most 2^k-1, so k collision stages cover at most 2^k message lengths; (2) if the spectrum is also unique, the increments are exactly 1,2,4,... and the span is exactly 2^k-1: the classic Kelsey-Schneier design is the unique optimum among monotone designs, not merely one construction; (3) the powers-of-two design attains the bound (monotone, contiguous, unique, length k, span 2^k-1); (4) every offset below 2^k is attained by exactly one choice vector of that design; (5) positionwise rigidity: in any monotone contiguous unique design each increment equals one plus the span of its predecessors. The obstruction is exact: an increment above one plus the predecessor span leaves that offset unattainable, while an increment at or below the predecessor span is already represented by earlier stages and collides with its singleton choice. This is the length-coverage frontier a long-message second-preimage or herding attacker must respect, and the budget any T1.3 target second-preimage bound for iterated chains has to charge for length matching.",
+  "novelty": "No credited or open pq-theory submission treats expandable messages: keyword searches for expandable/Kelsey over the research-branch slugs, all open and merged PR titles, GitHub code search, and the credited-brick index return zero hits. Credited T1.3 work bounds second-preimage probability in the QROM and open work treats Joux multicollisions and sponge length extension; none classifies which stage-increment designs have a contiguous unique length spectrum or proves the 2^k length-coverage cap optimal. The expandable-message construction itself is classical (Kelsey-Schneier) and is not claimed as new in isolation; the packaged content is the exact all-parameter classification (contiguous+unique+monotone iff powers of two, with positionwise rigidity a = 1 + predecessor span), the sharp span cap for every monotone contiguous design, and the unique-attainment spectrum, formalised core-only in one theorem.",
+  "prior_art": [
+    {
+      "reference": "Kelsey and Schneier, Second Preimages on n-bit Hash Functions for Much Less than 2^n Work (EUROCRYPT 2005): expandable messages with increments 1,2,4,... covering 2^k lengths",
+      "relationship": "Classical construction and attack; it does not prove optimality or uniqueness of the powers-of-two increments among monotone contiguous designs, nor the positionwise rigidity, and is not machine-checked. This submission formalises exactly that classification and cap."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #543 (open): Joux multicollision for iterated hash chains, exact iff for permutation compression",
+      "relationship": "Multicollision structure for iterated chains; it does not treat expandable-message length spectra, contiguity/uniqueness of stage increments, or the 2^k length-coverage frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited a3-qrom-second-preimage-bound (Summit T1.3 second-preimage bound)",
+      "relationship": "QROM probability bound for target second preimage; it does not classify length-matching designs or bound how many message lengths k collision stages can cover."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #710 (open): two-block sponge length extension exact transcript law and optimal advantage",
+      "relationship": "Sponge length-extension distinguisher; different structure (rate/capacity transcript), no expandable-message stage increments or length-spectrum classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1088 (open): Hellman/rainbow time-memory tradeoff exact merge-coverage frontier for hash-chain preimage search",
+      "relationship": "Preimage time-memory coverage frontier; it does not address second-preimage length matching or which increment designs give contiguous unique spectra."
+    }
+  ],
+  "research_direction": "Summit T1.3: exact expandable-message length frontier and unique optimality of powers-of-two stage increments.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/11426639_28",
+        "title": "Second Preimages on n-bit Hash Functions for Much Less than 2^n Work",
+        "authors": [
+          "John Kelsey",
+          "Bruce Schneier"
+        ],
+        "relationship": "Introduces expandable messages with increments 1,2,4,... covering 2^k lengths; the exact optimality/uniqueness classification of monotone contiguous unique designs formalized here is not proved there.",
+        "priority_evidence": "Published at EUROCRYPT 2005."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-14: research-branch slug list (354 submissions), all 502 open and 569 closed PR titles on base research, GitHub code search for expandable/Kelsey in MuncleUscles/pq-theory (0 hits), and the pnp credited-brick index list. Nearest neighbours are the open Joux multicollision, sponge length-extension and Hellman/rainbow frontier PRs and the credited T1.3 QROM second-preimage bound, cited in prior_art; none states the length-spectrum classification. The classification proof (increment cap from contiguity, collision from uniqueness, prefix contiguity) and the core-only Lean formalization are original to this submission; the underlying expandable-message concept is classical and disclosed as such."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-expandable-message-length-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/t1-expandable-message-length-frontier-exact.json --lean) on ExpandableFrontier.expandable_length_frontier; core-only, imports [], Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact classification proof, core-only Lean formalization and local --trust=0 verification, with AI assistance. Classical expandable-message concept credited to Kelsey-Schneier in prior_art."
+  },
+  "limitations": "Scope is the length-spectrum combinatorics of monotone stage-increment designs: increments are nondecreasing (the classic design order), and the theorem classifies contiguous and unique spectra, the span cap, and unique attainment. It does not prove collision-finding costs for building the stages, does not bound second-preimage probability in the QROM (that is the credited T1.3 bound), and does not treat non-monotone increment orders, where the same multiset of powers of two can be permuted. Hash-function specifics (compression function, sponge absorb iteration, padding) enter only through the stage model: each stage offers two branches to a common chaining value whose lengths differ by the increment."
+}
