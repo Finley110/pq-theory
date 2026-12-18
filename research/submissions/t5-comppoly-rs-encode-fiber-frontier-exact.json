@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly Reed-Solomon encode exact fiber frontier: locator-multiple kernel, injective iff k<=n, surjective iff n<=k, fiber |F|^(k-n)",
+  "claim": "Summit T5 (Reed-Solomon proximity), anchored to the pinned CompPoly encoder CompPoly.ReedSolomon.encode/messagePoly over a finite field F, evaluation domain D of n=D.n distinct nodes, message length k with NO relation assumed between k and n (0 hypotheses on the regime). Theorem RSFiber.result (root statement in baseline/pinned terms only: CompPoly.ReedSolomon.encode, CompPoly.ReedSolomon.messagePoly.toPoly, and the explicit locator prod_i (X - node_i); no submission-local definitions in the statement) proves jointly: (1) exact fiber classification: encode D a = encode D b iff (messagePoly a).toPoly - (messagePoly b).toPoly = (prod_i (X - node_i)) * g for some g with degree g < k - n; (2) encode is injective iff k <= n; (3) encode is surjective iff n <= k; (4) encode is bijective iff k = n; (5) every fiber has exactly |F|^(k-n) messages. So past the usual k<=n regime the encoder does not merely lose injectivity: its kernel is exactly the locator multiples of quotient degree < k-n, the radius-zero proximity list (messages at agreement n with a given codeword) has exact size |F|^(k-n), and the injectivity/surjectivity thresholds meet exactly at k=n with no gap in either direction.",
+  "novelty": "No credited or open pq-theory submission classifies the fibers of the pinned CompPoly encoder across all k versus n: searches for encode+fiber, encoder+injective, encode+surjective, encode+bijective, encode+kernel over GitHub PR titles (open+merged) and the 352 credited pq-theory slugs return no fiber/trichotomy result; encode+bijective returns zero hits. Nearest neighbours are the open CompPoly encode kernel/injectivity frontier #2117 (zero-fiber divisibility + injective iff k<=n only; no surjectivity/bijectivity thresholds, no quotient degree bound, no fiber cardinality), the CompPoly encode agreement spectrum for distinct messages (agreement < k, every t < k attained), the CompPoly encode zero-pattern classification, the Hermite jet-map kernel (a different map: jets, not the encoder), and the Gao decoder bridge; none gives the locator-multiple kernel, the injective/surjective/bijective trichotomy at k=n, or the exact fiber cardinality |F|^(k-n) in the k>n regime.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2117 (open, 2026-12-17): CompPoly Reed-Solomon encode exact kernel and injectivity frontier - encode D msg = 0 iff nodalPoly divides messagePoly msg, injective iff k <= D.n",
+      "relationship": "Closest neighbour, disclosed: it covers the zero-fiber divisibility and the injectivity threshold only. It does not state the pairwise fiber classification with the sharp quotient degree bound deg g < k-n, the surjectivity threshold n <= k, the bijectivity threshold k = n, or the exact fiber cardinality |F|^(k-n) for every codeword in the k>n regime; those exact frontier parts are proved here jointly in one baseline-only root statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1335: CompPoly ReedSolomon encode agreement spectrum frontier - distinct messages agree <k, every t<k attained",
+      "relationship": "Agreement spectrum between distinct codewords in the usual regime; it does not classify when two messages give the SAME codeword for k>n, the locator-multiple kernel, injectivity/surjectivity thresholds, or fiber cardinality. This submission proves exactly that fiber frontier for all k versus n."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1580 (closed unmerged): CompPoly ReedSolomon encode zero-pattern classification - support iff empty or |S|+k>n, min weight sharp",
+      "relationship": "Zero patterns / minimum weight of codewords; no fiber, kernel, or injectivity/surjectivity classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #892 (closed unmerged): Hermite jet map exactly: rank min(k,M), kernel locator multiples of dimension k-M",
+      "relationship": "Kernel of the Hermite jet (multiplicity) map, a different linear map; here the kernel/fibers of the pinned CompPoly encoder itself, with the full injective-surjective-bijective trichotomy and exact fiber count."
+    },
+    {
+      "reference": "Reed and Solomon (1960), Polynomial codes over certain finite fields; standard MDS theory: RS(n,k) has dimension k and distance n-k+1 for k<=n",
+      "relationship": "Classical theory assumes k<=n and does not formalise the pinned CompPoly encoder's fibers in the k>n regime, the exact threshold dichotomy at k=n, or the fiber cardinality; those are proved here in Lean against the pinned definitions."
+    }
+  ],
+  "research_direction": "Summit T5: exact fiber/kernel frontier of the pinned CompPoly Reed-Solomon encoder across all message lengths k versus block length n.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial codes over certain finite fields",
+        "authors": [
+          "I. S. Reed",
+          "G. Solomon"
+        ],
+        "relationship": "Defines Reed-Solomon evaluation codes; the k>n fiber classification and thresholds for the pinned CompPoly encoder are proved here.",
+        "priority_evidence": "J. Soc. Indust. Appl. Math. 8 (1960), 300-304; DOI 10.1137/0108018."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-18 (slug paths 404 on canonical research; #1335/#1580/#892 closed unmerged; #2117 open kernel/injectivity neighbour found and disclosed in prior_art; novelty index RSFiber.result 0 hits, ledger 0 hits) after initial check 2026-12-16: credited pq-theory slug list (352 slugs in ledger.md; encode/injective/surjective/bijective/trichotomy 0 hits), local bricks index (CompPoly 0 hits), GitHub PR title searches in MuncleUscles/pq-theory for encode+fiber (2 unrelated), encoder+injective (agreement spectrum #1335), encode+surjective (1 unrelated), encode+bijective (0), encode+kernel (Hermite jet #892 and spectra), CompPoly+encode (zero-pattern #1580 open, Gao #1616 open). Nearest neighbours cited in prior_art; none states the encoder fiber/kernel classification or the k=n trichotomy. The classification proof and Lean formalization against the pinned CompPoly encoder are original to this submission; Reed-Solomon codes are classical and disclosed as such."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-comppoly-rs-encode-fiber-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/t5-comppoly-rs-encode-fiber-frontier-exact.json --lean) on RSFiber.result; imports CompPoly.Univariate.ReedSolomon and Mathlib.LinearAlgebra.Lagrange, Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound only, no sorry/native_decide/bv_decide. Locally verified in the EthLib lake environment (CompPoly pinned) with lake env lean --trust=0, exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact fiber/kernel classification proof, Lean formalization against the pinned CompPoly encoder and local --trust=0 verification, with AI assistance."
+  },
+  "limitations": "Finite field F with DecidableEq (for the pinned CompPoly encoder's BEq) and Fintype (for the fiber cardinality); the fiber classification and thresholds themselves are field-general. Scope is the encoder map itself (radius-zero agreement / exact fibers), not list decoding at positive radius, correlated agreement, or decoder algorithms, which are separate T5 rungs."
+}
