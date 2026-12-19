@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib RS scaling eigenspace exact frontier - support iff c^i=lam, fixed codeword count, orbit-constant codewords",
+  "claim": "Summit T5 (Reed-Solomon proximity / folding), anchored to the pinned ArkLib ReedSolomon.code (ArkLib.Data.CodingTheory.ReedSolomon, the module of merged pq-theory #2207) over a finite field F, domain alpha : iota -> F injective, dimension n <= card iota, scaling factor c in F with NO hypothesis on c (c=0 allowed). Theorem RSScaleArk.result (root statement in baseline/pinned terms only: ReedSolomon.code, Polynomial.comp/C/X/coeff/degree/eval, Nat.card, orderOf; no submission-local definitions in the statement) proves jointly: (1) exact eigenspace classification of the domain-scaling operator on message polynomials of degree < n: p.comp (C c * X) = C lam * p iff every nonzero coefficient of p sits at an index i with c^i = lam, for every eigenvalue lam; (2) the scaling-fixed codewords of ReedSolomon.code alpha n (codewords whose degree-<n message polynomial is fixed by f(X) -> f(cX)) have exact cardinality |F|^#{i<n : c^i=1}; (3) for c nonzero the fixed exponent count is exactly (n + orderOf c - 1) / orderOf c, so the fixed space grows by one dimension exactly when n passes each multiple of orderOf c; (4) every scaling-fixed codeword is constant along scaling orbits of the domain: w y = w x whenever alpha y = c * alpha x. Eigenvalues are exactly the powers c^i for i<n and eigenspaces exactly the coefficient-support subspaces; no other eigenvalue or fixed codeword exists in any regime.",
+  "novelty": "No credited or open pq-theory submission classifies the eigenspaces of the scaling operator f(X) -> f(cX) on ArkLib Reed-Solomon message polynomials/codewords for general c and every eigenvalue lam, with the exact fixed-codeword cardinality: GitHub searches in MuncleUscles/pq-theory (2026-12-19) for scaling+eigenspace (0), scale+invariant+codeword (4 unrelated centre spectra), domain+scaling+reed (10: list scaling orbits #1363 and centre spectra), eigenvalue+reed+solomon (3: cyclic RS spectral #793, centre spectra, Jordan); local novelty index scaling+eigenspace --exclude-own --all 0 hits; ledger.md scaling/eigenspace 0 hits. Nearest neighbours disclosed in prior_art: homogeneous-centre list scaling orbits (prime-order zeta, twisted fixed list members), cyclic-code spectral characterization (cyclic shift operator on a smooth domain, a different operator), translation-operator Jordan work. None gives the general-c, all-lam eigenspace iff, the exact fixed count |F|^#{i<n:c^i=1} = |F|^((n+orderOf c-1)/orderOf c), or orbit-constancy of ArkLib codewords.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1363 (closed unmerged): Homogeneous-centre Reed-Solomon list scaling orbits - fixed members X^d g(X^ell), list size mod ell",
+      "relationship": "Closest neighbour, disclosed: prime-order zeta scaling of list members around a centre; no general-c eigenspace classification, no fixed-codeword count, no orbit-constancy for ArkLib code."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #793 (open): exact spectral characterization of the cyclic Reed-Solomon code on a smooth domain",
+      "relationship": "Different operator (cyclic shift of codeword coordinates on a smooth/cyclic domain) vs domain scaling f(X)->f(cX) here for arbitrary c, lam, domain; no fixed-space cardinality formula here is claimed there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2207 (merged): exact minimum-weight Reed-Solomon codeword classification over ArkLib.Data.CodingTheory.ReedSolomon",
+      "relationship": "Same pinned ArkLib module and ReedSolomon.code anchor, disjoint result (minimum weight vs scaling eigenspaces); cited as module-availability precedent."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2201 (closed invalid, own pipeline): CompPoly Reed-Solomon encode exact fiber frontier",
+      "relationship": "Own earlier CompPoly-anchored attempt, terminal invalid because CompPoly.Univariate.ReedSolomon.olean is absent from the verifier bundle; this submission re-anchors the scaling result to ArkLib ReedSolomon.code instead. No statement overlap (fiber/kernel vs eigenspaces)."
+    },
+    {
+      "reference": "Reed and Solomon (1960), Polynomial codes over certain finite fields; standard FRI/NTT folding by domain scaling",
+      "relationship": "Classical RS codes and folding-by-scaling background; the exact all-regime eigenspace/fixed-count formalization over pinned ArkLib code is original here."
+    }
+  ],
+  "research_direction": "Summit T5: exact spectral frontier of the domain-scaling symmetry of the pinned ArkLib Reed-Solomon code (folding/MCA-adjacent).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial codes over certain finite fields",
+        "authors": [
+          "I. S. Reed",
+          "G. Solomon"
+        ],
+        "relationship": "Defines Reed-Solomon evaluation codes; the scaling eigenspace classification for the pinned ArkLib code is proved here.",
+        "priority_evidence": "J. Soc. Indust. Appl. Math. 8 (1960), 300-304; DOI 10.1137/0108018."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-19: novelty_index.py query scaling eigenspace --exclude-own --all (0 hits); ledger.md grep scaling/eigenspace (0 hits); GitHub search/issues repo:MuncleUscles/pq-theory scaling+eigenspace (0), scale+invariant+codeword (4 unrelated), domain+scaling+reed (10, #1363 + centre spectra), eigenvalue+reed+solomon (3, #793 cyclic spectral + centre/Jordan). Import availability evidence: merged #2207 imports ArkLib.Data.CodingTheory.ReedSolomon and uses ReedSolomon.code/mem_code_iff_eval_of_ne_zero; this proof uses ReedSolomon.code + mem_code_iff_eval from the same pinned module (ArkLib@08dd9464). CompPoly.Univariate.ReedSolomon has no credited precedent (only merged CompPoly precedent #2003 uses CompPoly.Bivariate.GuruswamiSudan.*) and #2201 was invalid for its missing olean, so it is not used. Proof and formalization original to this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-rs-scaling-eigenspace-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/t5-arklib-rs-scaling-eigenspace-frontier-exact.json --lean) on RSScaleArk.result; imports ArkLib.Data.CodingTheory.ReedSolomon plus five Mathlib modules, Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound only, no sorry/native_decide/bv_decide, artifact source has no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact scaling-eigenspace classification and fixed-space count proof, Lean formalization against pinned CompPoly messagePoly/encode and local --trust=0 verification, with AI assistance."
+  },
+  "limitations": "Finite field F with Fintype and DecidableEq; dimension n <= card iota for the fixed-codeword count (message-polynomial uniqueness on the domain); the eigenspace iff itself needs no n bound. Scope is the scaling symmetry of messages/codewords, not list decoding at positive radius or correlated agreement bounds, which are separate T5 rungs."
+}
