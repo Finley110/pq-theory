@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 folding: ArkLib foldWord two-challenge recovery exact frontier, one challenge sharp",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps, folding rung), anchored to the pinned ArkLib one-round folding map ProximityGap.foldWord with its even/odd parts ProximityGap.foldWordEven and ProximityGap.foldWordOdd (ArkLib.Data.CodingTheory.ProximityGap.Folding, ArkLib@08dd9464), the ACFY24 folding verifier step. For every field F, every n>=1, every smooth coset FFT domain and all words f g and challenges alpha beta with alpha != beta: (1) the even part is exactly (beta-alpha)^{-1} (beta fold_alpha(f) - alpha fold_beta(f)) and the odd part is exactly (beta-alpha)^{-1} (fold_beta(f) - fold_alpha(f)); (2) folds of f and g agree at both alpha and beta iff their even parts and odd parts both agree; (3) sharpness: for every single challenge alpha there is a nonzero word in the kernel of fold_alpha, namely the evaluation word of X - alpha. Hence exactly two distinct folding challenges recover the even/odd decomposition, and one never suffices.",
+  "novelty": "No credited or open pq-theory submission states the challenge-recovery frontier of the pinned ProximityGap.foldWord/foldWordEven/foldWordOdd: GitHub searches in MuncleUscles/pq-theory (2026-12-23) for foldValue, iteratedFoldWord and foldWordEven each returned 0 hits, and foldWord returned only the closed polyFold composition PR #2327; local novelty_index.py queries foldValue and iteratedFoldWord (exclude-own) returned 0 hits and ledger.md has no foldValue/iteratedFoldWord entry. Upstream ArkLib proves foldWord = even + alpha odd and the split-polynomial fold formula, but not the two-challenge recovery formulas, the two iff characterizations, or single-challenge kernel sharpness.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2327 (closed): T5 exact ArkLib polyFold composition",
+      "relationship": "Closest folding neighbour, disclosed: composition of polynomial folding challenges (r^n condition), a different map (polyFold on polynomials) with no foldWord even/odd recovery or kernel statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2541 (closed) and #2215 (closed): foldingMcaError/badFoldingRoundError exact frontiers",
+      "relationship": "Folding MCA error functions, not the foldWord map itself; no even/odd decomposition recovery or challenge-count sharpness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2543 (own, merit-rejected) proximityMeasure frontier and #2352 (own, merit-rejected) RS scaling eigenspace",
+      "relationship": "Own rejected neighbours disclosed: proximity-measure line count and off-ladder RS side classification; this submission is on the T5 folding rung itself (the pinned foldWord verifier map), a different family."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap/Folding.lean: foldWord_k_1_eq_foldWordEven_add_foldWordOdd, foldWord_evalOnPoints_split",
+      "relationship": "Upstream ingredients used in the proof; neither states recovery from two challenges, the iff characterizations, or kernel sharpness."
+    }
+  ],
+  "research_direction": "Summit T5 folding rung: exact challenge-recovery frontier of the pinned ArkLib foldWord map.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2024/1037",
+        "title": "STIR: Reed-Solomon Proximity Testing with Fewer Queries",
+        "authors": [
+          "Arnon",
+          "Chiesa",
+          "Fenzi",
+          "Yogev"
+        ],
+        "relationship": "Folding operation formalized in pinned ArkLib ProximityGap/Folding.lean (ACFY24 lemma 4.9 context).",
+        "priority_evidence": "ACFY24 cited in the pinned ArkLib ProximityGap/Folding.lean module header (foldWord, folding_preserves_distance lemma 4.9)."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-23: novelty_index.py query foldValue/iteratedFoldWord --exclude-own (0 hits); ledger.md grep foldValue/iteratedFoldWord (0); GitHub search/issues repo:MuncleUscles/pq-theory foldValue/iteratedFoldWord/foldWordEven (0 each), foldWord (only closed #2327 polyFold composition). Pin verification: ArkLib ProximityGap/Folding.lean at 08dd9464 fetched via GitHub contents API; foldWord/foldWordEven/foldWordOdd signatures and the two upstream lemmas used (foldWord_k_1_eq_foldWordEven_add_foldWordOdd, foldWord_evalOnPoints_split) read verbatim from the pin. Local compile: Lean 4.36.0 --trust=0 exit 0 against a stub reproducing the pinned signatures and those two upstream lemmas (ArkLib oleans not built locally); axioms propext/Classical.choice/Quot.sound; first verifier run is the real ArkLib compile check."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-foldword-two-challenge-recovery-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/t5-arklib-foldword-two-challenge-recovery-frontier.json --lean) on FoldWordRecovery.result; imports ArkLib.Data.CodingTheory.ProximityGap.Folding and Mathlib.Tactic; Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact two-challenge recovery frontier classification and proof, Lean formalization against pinned ArkLib declarations, with AI assistance."
+  },
+  "limitations": "One-round folding (k=1) only, n>=1 so the halved domain and the two distinct domain points used for kernel sharpness exist; recovery is of the even/odd parts, which is exactly what two folds determine. No claim about the full proximity-gap bound or MCA error."
+}
