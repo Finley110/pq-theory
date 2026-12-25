@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 sponge multi-block preimage at every capacity: the length term stays necessary for every |C|, no length-free c(q+1)^2|T|/|R| bound",
+  "claim": "Selected theorem SpongeLen.sponge_length_lower (Lean 4.36.0, VCVio's QROM model, no dependencies), in the exact event of the credited record qrom-sponge-multiblock-preimage (SearchDensity.sponge_preimage) and of the author's credited qrom-sponge-multiblock-length-necessary (PR #2176): the sponge state is folded over the message from iv with one uniform random function H on R x C, and the event is that the rate output of the final absorption lies in T. That record's example has zero capacity, C = Unit, and its limitations say that for |C| >= 2 the cycle term is about k/(|R||C|), so a bound whose |T|/|R| term is length-free plus a separate capacity term is not ruled out. Here the capacity is an arbitrary finite additive group C and both parts are proved for it. (1) The cycle count at every capacity: for any iv and all n, k with 2k^2 <= |R||C|, the zero-query program from the basis state, absorbing n zero blocks and a zero last block with target T = {iv.1}, succeeds with probability at least d / (2|R||C|), where d counts the periods l <= k that divide n + 1. (2) No length-free bound at every capacity: for every constant c, once 2(2c|C| + 1)^2 <= |R||C|, there is a message length at which that same zero-query program beats c (q + 1)^2 |T| / |R| at q = 0. So the credited bound cannot drop its length term in favour of a length-free |T|/|R| term, whatever the capacity, provided the state space is large enough: taking n + 1 = k! with k = 2c|C| + 1 gives success at least k / (2|R||C|), which exceeds c / |R| by exactly the one extra period. The program is QuantumComp2.pure (), so the statement names no definition of this file, and the counting runs on the state space R x C rather than on R.",
+  "novelty": "The credited record proves the length term necessary only at zero capacity and names the capacity case as open, which matters because every deployed sponge has a capacity: at |C| >= 2 the exact-state return that drives the example costs a factor |C|, and the question is whether the gain survives it. It does, and the reason is quantitative rather than structural: the number of periods available, which is about k at factorial lengths, grows with the square root of the state space, while the capacity penalty is a fixed factor |C|, so the gain beats any constant c once k exceeds 2c|C|, that is once 2(2c|C| + 1)^2 <= |R||C|. New here: the counting bound d / (2|R||C|) for an arbitrary finite capacity group, the explicit threshold on the state space at which the length term beats a given constant, and the conclusion that no length-free bound plus a separate capacity term can hold either. The credited record's machinery is restated rather than imported, as that record restates its own credited event, and the author discloses both as his own prior work. Searched the credited slugs and the open and closed pull requests on 2026-12-22 for sponge length, multi-block preimage and capacity: nothing addresses the capacity case, and no open pull request touches it.",
+  "limitations": "The capacity is a finite additive group, which the QROM's answer group already requires; a capacity that is only a finite set is outside the model. The example is still zero-query, so it says nothing about how the length term interacts with q, and the other two limitations of the credited record stand: the extra success grows with the number of divisors of the length below the square root of the state space, roughly log L / log log L at factorial lengths, so whether the credited square-root L term is tight stays open. The threshold 2(2c|C| + 1)^2 <= |R||C| is a sufficient condition, not a frontier: below it this construction says nothing, and for a capacity much larger than the rate the condition can fail for every c. Nothing is claimed about a concrete permutation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2176",
+      "relationship": "The author's own credited record, whose example has zero capacity and whose limitations name the capacity case as not ruled out; this record proves both of its parts for an arbitrary finite capacity group, with its machinery restated rather than imported."
+    },
+    {
+      "reference": "qrom-sponge-multiblock-preimage",
+      "relationship": "The credited upper bound whose event both records use verbatim, and whose length term this record shows cannot be dropped at any capacity."
+    }
+  ],
+  "research_direction": "Summit T2: whether the sponge preimage bound's message-length term survives a nonzero capacity.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2176",
+        "title": "T2 sponge multi-block preimage: the message-length term is necessary, no length-free c(q+1)^2|T|/|R| bound holds",
+        "authors": [
+          "cgmello"
+        ],
+        "relationship": "The author's own credited record. Its zero-capacity restriction is what this record removes; its counting lemma on maps with a given return time is restated here and applied on the state space R x C.",
+        "priority_evidence": "Credited on the research branch as PR #2176 before this submission; its artifact was re-checked against the current pins on 2026-12-22 and type-checks unchanged. GitHub searches of pq-theory pull requests in all states on 2026-12-22 for sponge length and capacity found nothing on the capacity case."
+      }
+    ],
+    "discovery_basis": "The arithmetic was settled before any Lean: the exact-state return event on R x C has base probability 1/(|R||C|) rather than 1/|R|, so the capacity costs one factor |C|, while the number of usable periods at factorial lengths is about k and is limited only by 2k^2 <= |R||C|. Comparing k/(2|R||C|) with c/|R| gives the condition k > 2c|C|, hence the explicit threshold 2(2c|C| + 1)^2 <= |R||C|. The Lean proof then carries the credited record's counting on the state space instead of the rate, with the capacity's cardinality kept symbolic throughout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-length-necessary-every-capacity.json",
+    "reproduce": "pnp check research/submissions/t2-sponge-length-necessary-every-capacity.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the capacity case left open in the author's own credited record, worked out that the capacity costs one fixed factor while the number of usable periods grows with the square root of the state space, found the explicit threshold at which the length term still beats a given constant, and carried the proof to an arbitrary finite capacity group in Lean with the counting moved to the state space.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
