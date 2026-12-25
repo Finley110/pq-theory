@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 MCA: ArkLib IsMCA exact threshold frontier, radius zero sharp",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps, mutual correlated agreement rung), anchored to the pinned ArkLib MCA predicate CoreDefinitions.IsMCA with CoreDefinitions.Generator and ModuleCode (ArkLib.Data.CodingTheory.ProximityGenerator.Basic, ArkLib@08dd9464). Exact threshold frontier for every field, module alphabet, generator, module code, seed and word stack: (1) negative radius never witnesses MCA (nonempty coordinate set); (2) a stack whose every word is a codeword never witnesses MCA at any radius; (3) MCA is monotone in the radius; (4) a zero generator row at radius 1 witnesses MCA iff some input word lies outside the code; (5) an empty word stack never witnesses MCA; (6) sharpness: on the one-coordinate zero code with zero generator and constant-one word, MCA holds iff the radius is nonnegative, so the threshold 0 is exact.",
+  "novelty": "No credited or open pq-theory submission states the threshold frontier of the pinned CoreDefinitions.IsMCA predicate: GitHub search in MuncleUscles/pq-theory (re-swept 2026-12-25) for IsMCA returned 13 hits (open #3576 good-challenge constituent decomposition, #3574 repetition-code exact MCA error, #2680 exceptional-set budget; closed MCA transfer/mcaError frontiers #2290/#3042/#3046/#3053/#3058/#3145/#3101/#3238/#3263/#3338), none classifying the predicate by radius sign, codeword stacks, zero generator rows or empty stacks; slug t5-arklib-ismca-threshold-frontier absent from canonical research branch.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2290 (closed): exact degree and radius frontier of pinned ArkLib mcaError",
+      "relationship": "Closest MCA neighbour, disclosed: the worst-case error value mcaError (degree/radius monotonicity, line at zero), not the IsMCA predicate threshold classification for a fixed generator/seed/stack."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2680 (open) MCA exceptional-set budget; PRs #3042/#3046/#3053/#3058 (closed) MCA transfer thresholds",
+      "relationship": "Exceptional-seed budgets and transfer thresholds between codes, not the fixed generator/seed/stack IsMCA predicate frontier by radius sign, codeword stacks, zero rows and empty stacks."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #3576/#3574 (open, appeared after this reserve was prepared): good-challenge constituent decomposition frontier; exact MCA error of pinned ArkLib repetition code",
+      "relationship": "Disclosed nearest new neighbours: #3576 characterizes constituent decomposition existence at a good challenge for ReedSolomon.code (all-zero row as obstruction there), #3574 computes the repetition-code MCA error value at radius 1/2. Neither classifies CoreDefinitions.IsMCA itself for arbitrary field/alphabet/generator/code/seed/stack across radius sign, codeword stacks, zero-row radius-1 iff, empty stacks and the sharp radius-0 instance."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2543 (own, merit-rejected) proximityMeasure frontier and #2352 (own, merit-rejected) RS scaling eigenspace; #3383 (own, in judging) foldWord two-challenge recovery",
+      "relationship": "Own neighbours disclosed: proximity-measure line count and off-ladder RS side classification were merit-rejected, foldWord recovery is the folding rung; this submission is on the T5 mutual correlated agreement rung itself (the pinned IsMCA predicate), a different family from all three."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Basic.lean: CoreDefinitions.IsMCA, not_isMCA_iff_forall_exists_codewords, mcaError_mono",
+      "relationship": "Upstream definition and ingredients; neither states the radius-sign/codeword-stack/zero-row/empty-stack threshold classification nor the sharp one-coordinate instance."
+    }
+  ],
+  "research_direction": "Summit T5 mutual correlated agreement rung: exact threshold frontier of the pinned ArkLib IsMCA predicate.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+        "title": "Proximity generators: IsMCA, IsMCAGenerator, mcaError (BCGM25 mutual correlated agreement)",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Pinned definition of the mutual correlated agreement predicate IsMCA classified here; module header cites BCGM25 and BCHKS25 Theorem 4.6.",
+        "priority_evidence": "Definition and signatures read verbatim from the pinned file via GitHub contents API on 2026-12-23."
+      }
+    ],
+    "discovery_basis": "Checked 2026-12-23: novelty_index.py query IsMCA/jointAgreement/weightedCorrelatedAgreement/iteratedFoldWord --exclude-own (0 hits each); ledger.md grep IsMCA (0); GitHub search/issues repo:MuncleUscles/pq-theory IsMCA (9 hits, all transfer/exceptional-set/mcaError, disclosed), jointAgreement (5, incl. closed #2433), weightedCorrelatedAgreement (1, closed #2644). Pin verification: ArkLib ProximityGenerator/Basic.lean and Basic/LinearCode.lean at 08dd9464 fetched via GitHub contents API; IsMCA/Generator/ModuleCode/projectedWord/projectedCodeSubmod/mem_projectedCodeSubmod_iff signatures and bodies read verbatim from the pin. Local compile: Lean 4.36.0 --trust=0 exit 0 against a stub reproducing those pinned definitions verbatim (ArkLib oleans not built locally); axioms propext/Classical.choice/Quot.sound; proof-constant scan 156 constants, zero _private/splitter/match_ hits; first verifier run is the real ArkLib compile check."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-ismca-threshold-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier (pnp check research/submissions/t5-arklib-ismca-threshold-frontier.json --lean) on IsMcaThreshold.result; imports ArkLib.Data.CodingTheory.ProximityGenerator.Basic and Mathlib.Tactic; Lean 4.36.0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94dB2628107d998df76B61DF3fB10b2a41B7ca35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, exact MCA threshold frontier classification and proof, Lean formalization against pinned ArkLib declarations, with AI assistance."
+  },
+  "limitations": "Predicate-level frontier for a fixed generator, seed and stack; no claim about mcaError values, exceptional-seed counts, or the full MCA bound for Reed-Solomon codes. Negative-radius impossibility needs a nonempty coordinate set; the sharp instance is the one-coordinate zero code."
+}
