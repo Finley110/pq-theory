@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: distinct maximal agreement domains of an RS code meet in < k coordinates, sharp (formal)",
+  "claim": "Contribution.rs_max_agreement_sparse_overlap proves the sparse-overlap law and its sharpness for maximal agreement domains of the pinned ArkLib@08dd9464 Reed-Solomon code (imports [ArkLib.Data.CodingTheory.Basic.LinearCode, ArkLib.Data.CodingTheory.ReedSolomon]), with no self-defined declaration in the root statement. For every finite index type, field F, evaluation domain and degree bound k: first, any two distinct LinearCode.IsMaxAgreementDomain (ReedSolomon.code domain k) u A1 and A2 for one received word u satisfy (A1 inter A2).card < k, because the extending codewords agree on the common part and k agreements determine an RS codeword, after which exactness of both domains forces A1 = A2. Second, the bound is attained: for every coordinate set S with S.card + 1 = k and k below the block length, some word u has two distinct maximal agreement domains whose intersection is exactly S, built from the polynomial vanishing precisely on S. Distinct agreement domains in a list-decoding or correlated-agreement argument therefore share only a sub-k core, and no smaller core bound holds in general. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only.",
+  "novelty": "Search 2026-12-26: 918 credited submission slugs on the pq-theory research branch contain no IsMaxAgreementDomain or maximal-agreement-domain slug (the nearest maximal slugs are a subspace-polynomial list statement and a VCVio slice statement, distinguished in prior_art); the bricks index (ethpq.org/bricks.json, generated 2026-12-25T21:41:05Z) contains no IsMaxAgreementDomain or IsMaxCADomain mention; GitHub open+merged PR search in MuncleUscles/pq-theory returned zero PRs for IsMaxAgreementDomain and three closed unmerged IsMaxCADomain PRs (#3060, #3142, #3533) plus closed unmerged #2615 on maximal agreement domain agreement sets and a floor threshold, none stating a pairwise-overlap bound or its sharpness. Upstream ArkLib proves sparse overlap for maximal correlated-agreement domains of a general module code in terms of minimum distance and that a maximal agreement domain is an exact agreement set, but never the RS specialisation at the degree bound k nor that k-1 is attained, proved here at ArkLib@08dd9464.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, LinearCode.IsMaxAgreementDomain (ArkLib/Data/CodingTheory/Basic/LinearCode.lean)",
+      "relationship": "Pinned definition used as a root anchor: inclusion-maximal coordinate sets on which a word projects into the code (BCGM25 Definition 6.3). Upstream proves each such domain is the exact agreement set of a codeword; the pairwise intersection bound for RS codes and its sharpness are proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.code (ArkLib/Data/CodingTheory/ReedSolomon.lean)",
+      "relationship": "Pinned definition used as a root anchor: evaluations of polynomials of degree < k on the domain. The overlap threshold is exactly this degree bound k, via determination of a codeword by k agreements."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, LinearCode.IsMaxCADomain.eq_of_card_compl_inter_lt_minDist (ArkLib/Data/CodingTheory/Basic/LinearCode.lean)",
+      "relationship": "Nearest upstream law: maximal correlated-agreement domains of a general module code whose intersection misses fewer than minDist positions are equal. Here the single-word agreement predicate specialised to Reed-Solomon, with the threshold read as k and a matching sharpness construction, which the general minDist statement does not give."
+    },
+    {
+      "reference": "pq-theory PR #2615 (closed unmerged), maximal agreement domain agreement sets, floor min(deg,n) sharp",
+      "relationship": "Nearest same-anchor attempt: agreement sets of codewords and a size floor for one domain. Here a two-domain law: distinct maximal domains of one word intersect below k, and every (k-1)-set occurs as such an intersection."
+    },
+    {
+      "reference": "pq-theory PRs #3060, #3142, #3533 (closed unmerged), maximal CA domain frontier",
+      "relationship": "Family (correlated-agreement) maximal domains: single-coordinate maximality, common agreement set, extension and counting. Here the single-word IsMaxAgreementDomain predicate, a pairwise sparse-overlap bound at k, and sharpness; no CA family is quantified."
+    },
+    {
+      "reference": "rs-subspace-polynomial-maximal-list-affine-iff-exceptional (credited submission)",
+      "relationship": "Maximal list structure for a concrete subspace-polynomial family. Here no concrete family or field: the general RS maximal-agreement-domain overlap law for arbitrary domain, field and k, with sharpness."
+    }
+  ],
+  "research_direction": "T5: maximal agreement domains of ArkLib Reed-Solomon codes, sparse pairwise overlap at k and sharpness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-26: 918 credited submission slugs on the pq-theory research branch (GitHub tree API, untruncated) contain no IsMaxAgreementDomain or maximal-agreement slug; bricks index ethpq.org/bricks.json (generated 2026-12-25T21:41:05Z) contains no IsMaxAgreementDomain or IsMaxCADomain mention; GitHub open+merged PR search in MuncleUscles/pq-theory returned 0 PRs for IsMaxAgreementDomain, 3 closed unmerged for IsMaxCADomain (#3060/#3142/#3533) and closed unmerged #2615 as nearest same-anchor attempt, none stating the overlap bound or sharpness. Anchor declarations read at ArkLib@08dd9464."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-max-agreement-sparse-overlap.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-max-agreement-sparse-overlap.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the sparse-overlap law for maximal agreement domains of an RS code and its sharpness construction, proved in Lean 4.36.0 that distinct LinearCode.IsMaxAgreementDomain (ReedSolomon.code domain k) domains of one word intersect in fewer than k coordinates and that every (k-1)-set S is attained as such an intersection when k is below the block length, via determination by k agreements and the polynomial vanishing exactly on S."
+  },
+  "limitations": "The overlap bound needs no size hypothesis: it holds for every k, including k above the block length, where determination on k agreements is vacuous in the right direction. Sharpness is stated when k is below the block length, since a second maximal domain distinct from the first needs a coordinate outside the prescribed (k-1)-set S. The field and evaluation domain are arbitrary; no list-size or correlated-agreement counting bound is claimed, only the pairwise-intersection input such counts consume."
+}
