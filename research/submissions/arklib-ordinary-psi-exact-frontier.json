@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib ordinaryPsi exact frontier: sharp iff B<=2D+1, gap to 4DB exact and never attained, step and fibre laws (formal)",
+  "claim": "Contribution.result proves, over the pinned ReedSolomon.ordinaryPsi declaration at ArkLib@08dd9464 (import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Ordinary.FactorBudget), the exact frontier of the unified ordinary-MCA coefficient psi(D,B) = 1 + (2D-1)(2B-1) + 2*(B-2D-1), in seven quantified clauses: (1) for every D and B, psi(D,B) equals the sharp coefficient 1+(2D-1)(2B-1) plus the excess 2*(B-2D-1), and psi(D,B) equals the sharp coefficient iff B <= 2D+1; (2) for 1 <= D and 1 <= B, the gap to the coarse envelope is exact: psi(D,B) + 2*(D+B-1) = 4DB when B <= 2D+1, psi(D,B) + 6D = 4DB when 2D+2 <= B, and in all cases psi(D,B) < 4DB, so the coarse bound is never attained; (3) for 1 <= D the step in B is exact: psi(D,1) = psi(D,0) + (2D-1), psi(D,B+1) = psi(D,B) + (4D-2) for 1 <= B <= 2D, and psi(D,B+1) = psi(D,B) + 4D for 2D+1 <= B; (4) for 1 <= D, psi(D,B) = psi(D,C) implies B = C, the coefficient is injective in the root degree; (5) psi(0,B) = psi(0,C) iff B = C or B <= 1 and C <= 1, the only fibre collision is at D = 0; (6) 1 <= psi(D,B) for every D and B, and psi(D,B) = 1 iff B = 0 or D = 0 and B = 1; (7) psi(D,B) <= psi(D+1,B) for every D and B, with equality iff B = 0, so the coefficient is strictly monotone in the message-degree bound at every positive root degree. The pinned declaration is the subject of every clause; there are no self-made definitions and no standalone pinned-constant leaves in the root statement.",
+  "novelty": "New exact frontier for the pinned ArkLib ReedSolomon.ordinaryPsi at ArkLib@08dd9464, the unified coefficient of the challenge height in the ordinary mutual correlated agreement degree budget. Dedup 2026-12-26, all-history GitHub search in MuncleUscles/pq-theory over PR title and body (no in:title restriction): ordinaryPsi total 0, 'ordinary psi' total 0, 'unified coefficient' total 0, FactorBudget total 0, exact slug total 0. Nearest neighbours are different declarations: open #3803 is the singular-tail ordinaryDegreeEnvelope, closed #3337 an ordinary-MCA polynomial-power mask bound, and credited #3682 the integerRootBudget Z-degree budget; none names ordinaryPsi. Upstream at the pin defines psi as the sharp coefficient plus a positive part and proves only that it agrees with the sharp coefficient for B <= 2D+1, is monotone in B, and is at most 4DB for 1 <= D and 1 <= B; it never states the converse sharp-equality iff, the exact two-regime gap 2(D+B-1) versus 6D or that 4DB is never attained, the exact step 2D-1 / 4D-2 / 4D across the three B regimes, injectivity in B for 1 <= D with the sole D = 0 collision, the minimum classification, or strict monotonicity in D. Those seven quantified clauses over the pinned declaration are the content here, packaged as one exact frontier rather than a one-way bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Ordinary/FactorBudget.lean",
+      "relationship": "Upstream defines ordinaryPsi and proves ordinaryPsi_eq_sharp (agreement with the sharp coefficient when B <= 2D+1, one direction), ordinaryPsi_mono in B and ordinaryPsi_le_four_mul. It states no sharp-equality iff, no exact gap or non-attainment of 4DB, no step formula, no injectivity or D = 0 fibre classification, no minimum classification and no monotonicity in D; this package proves exactly that frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3803",
+      "relationship": "Nearest open neighbour: singular-tail degree envelopes ordinaryDegreeEnvelope/resultantChallengeEnvelope. Different pinned declarations in a different module; body search ordinaryPsi is 0 across all history, so it states no unified-coefficient frontier. Disclosed and distinguished."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3337",
+      "relationship": "Closed ordinary-MCA polynomial-power mask bound, the only 'ordinary MCA' hit. Different statement about masks and query counts; does not name ordinaryPsi and states no coefficient regime, gap or fibre law. Territory neighbour only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3682",
+      "relationship": "Credited integerRootBudget Z-degree budget exact frontier, a different pinned declaration in the affine-combiner module. It states positivity, saturation and spectrum for that budget, not the ordinaryPsi sharp regime, gap, step or fibres. Disclosed and distinguished."
+    }
+  ],
+  "research_direction": "Summit T5 ordinary MCA factor budget: pinned ArkLib ordinaryPsi unified-coefficient exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Ordinary/FactorBudget.lean",
+        "title": "Pinned ArkLib ordinaryPsi source at ArkLib@08dd9464",
+        "relationship": "Pinned declaration ReedSolomon.ordinaryPsi proved about in the root statement.",
+        "priority_evidence": "Upstream proves ordinaryPsi_eq_sharp (one direction), ordinaryPsi_mono in B and ordinaryPsi_le_four_mul, but states no sharp-equality iff, exact gap/non-attainment, step formula, injectivity, D=0 fibre, minimum classification or monotonicity in D; see prior_art.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2026-12-26, title and body (no in:title restriction): ordinaryPsi total 0; 'ordinary psi' total 0; 'unified coefficient' total 0; FactorBudget total 0; ordinaryFrobeniusMixedDegree total 0; exact slug arklib-ordinary-psi-exact-frontier total 0; 'sharp coefficient' total 34 (generic phrase, different declarations), 'ordinary MCA' total 1 (closed #3337, polynomial-power masks), integerRootBudget total 1 (own credited #3682, different declaration), all distinguished in prior_art. Pin per policy rechecked 2026-12-26: theory main 9d0ba3b6e4, open-policy.json sha256 35337bf53ade, ArkLib@08dd9464, protocol 6e34c177; FactorBudget.lean fetched at pin, upstream proves ordinaryPsi_eq_sharp (one direction, B <= 2D+1), ordinaryPsi_mono in B and ordinaryPsi_le_four_mul, but states no sharp-equality iff, no exact gap or non-attainment, no step formula, no injectivity or D = 0 fibre, no minimum classification and no monotonicity in D. Rejected families this round, body-occupied or banned shape: ordinaryDegreeEnvelope/resultantChallengeEnvelope/singularTail (open #3803), balancedSplit (open #3642), firstOrderCurveFiberZero (closed #2842), packExp (0 but packing-exponent codec shape, upstream already proves range/mod laws), henselDenominatorExponent (0 but single if census), foldingPrefix/foldingDegree (0 but Finset-sum schedule), contactThreshold (0 but ceil-division textbook threshold), uniformFirstOrderMcaSplit (0 but split census), exactInterpolationJetDegreeFloor (0 but jet-weight family), johnsonWeightedU/firstOrderRankCount (0 but Finset moment/count sums)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-ordinary-psi-exact-frontier.json",
+    "reproduce": "Fetch ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Ordinary/FactorBudget.lean at ArkLib@08dd9464aa25b80202f3877103676d59f24aa013, take ReedSolomon.ordinaryPsi verbatim as stub-arklib-ordinary-psi.lean, append the proof inside namespace Contribution and #print axioms Contribution.result, then run lean --trust=0 (Lean 4.36.0)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Seven quantified exact clauses over the pinned ArkLib ordinaryPsi with no self-made definitions and no standalone leaves in the root: sharp-coefficient equality iff B <= 2D+1 with exact excess, exact two-regime gap to the coarse 4DB envelope and its non-attainment, exact three-regime step in B, injectivity in B for 1 <= D, the D = 0 fibre classification, the minimum value 1 iff B = 0 or D = 0 and B = 1, and strict monotonicity in D at positive B."
+  },
+  "limitations": "Scope is exactly ReedSolomon.ordinaryPsi D B at ArkLib@08dd9464: its sharp-coefficient regime and excess, exact gap to 4DB, step in B, fibres in B, minimum value and monotonicity in D. No claim is made about ordinaryFrobeniusMixedDegree or any per-factor charge, about the ordinary mutual correlated agreement bound built on this coefficient, or about any list-decoding or MCA error estimate."
+}
